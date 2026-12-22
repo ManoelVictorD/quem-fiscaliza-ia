@@ -2,7 +2,8 @@
 # Falha com alerta nao ignorado (fail_action) e com HIGH no gate
 # scripts/zap-check.mjs sobre o report_json.json. Regras em
 # .zap/rules.tsv ignoram somente header que o GitHub Pages nao
-# permite definir, com compensacao registrada no arquivo.
+# permite definir e o falso positivo provado 10031, com
+# compensacao e justificativa registradas no arquivo.
 name: ZAP DAST
 on:
   push:

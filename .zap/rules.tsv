@@ -1,13 +1,21 @@
 # Regras do ZAP baseline da Quem Fiscaliza a IA (elevacao 21/12/2026).
-# IGNORE somente para header que o GitHub Pages nao permite definir.
+# IGNORE somente para header que o GitHub Pages nao permite definir
+# e para o falso positivo provado 10031 (correcao 22/12/2026).
 # Compensacao: CSP estrita via meta no index.html e por header no
 # servidor multi-tenant, conteudo publico estatico sem credencial,
 # sem dado sensivel em cache. HIGH continua reprovando no gate
 # scripts/zap-check.mjs e fail_action reprova alerta nao listado.
+# 10031: o spider submeteu o formulario GET e a regra casou os
+# valores de enum financeiro/decisao com o atributo value estatico
+# das opcoes pre-renderizadas. O JS da demo nao le a query string,
+# o submit usa preventDefault e os selects nao tem mais name, logo
+# o perfil nao vai para a URL. Rever esta linha se algum JS passar
+# a ler query ou a refletir entrada do usuario no DOM.
 10015	IGNORE	(Cache-control: Pages sem header; conteudo publico estatico)
 10020	IGNORE	(Anti-clickjacking: Pages sem header; sem sessao nem acao sensivel na demo)
 10021	IGNORE	(X-Content-Type-Options: Pages sem header)
 10027	IGNORE	(Comentario suspeito: falso positivo pt-BR; codigo publico)
+10031	IGNORE	(Atributo controlavel: falso positivo, value estatico de enum; JS nao le query)
 10035	IGNORE	(HSTS: Pages serve HTTPS; header nao configuravel)
 10038	IGNORE	(CSP header: CSP entregue via meta no HTML)
 10049	IGNORE	(Cacheable: conteudo publico estatico)
