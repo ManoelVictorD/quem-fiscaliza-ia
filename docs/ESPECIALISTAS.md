@@ -28,6 +28,24 @@ e evidencia. N/A somente por superficie inexistente, com o motivo.
 | ESP-18 | Documentacao e DX | PASSA | README, THREAT-MODEL com catalogo A57 a A64, matriz de testes e limites honestos |
 | ESP-19 | Release e supply chain | PASSA | release fechada por tag com SBOM SPDX e atestação em `.github/workflows/release.yml`, Dependabot com cooldown, dependency review e Socket |
 | ESP-20 | Observabilidade e incidente | PASSA | trilha de auditoria por tenant, uptime com issue de alerta e plano em `docs/INCIDENT-RESPONSE.md` |
-| ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem ML no produto: superficie inexistente, `docs/MODEL-CARD.md` registra o limite |
+| ESP-21 | Dados, ML e IA Aplicada | PASSA | dados e governanca: `docs/DATASET-CARD.md` com fonte e validade, `docs/MODEL-CARD.md` registra que nao ha modelo proprio |
 
 Nenhuma disciplina aplicavel ficou sem veredito nesta passada.
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD f303b655c9 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` via npm run perf-budget no CI, budget gzip reprovando estouro.
+- ESP-16 Acessibilidade: PASSA. axe no job QA visual (axe + matriz de larguras) verde no HEAD.
+- ESP-17 Codigo limpo e higiene: PASSA. job lint + testes + build verde, npm run lint, design-lint e typecheck de contratos.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde; drill de rollback N/A itemizado sem servico operado.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/INCIDENT-RESPONSE.md` e security.txt publicado.
+- ESP-21 Dados, ML e IA Aplicada: PASSA em dados e governanca: `docs/DATASET-CARD.md` com fonte e validade de revisao e `docs/MODEL-CARD.md` registrando que nao ha modelo proprio, regra deterministica auditavel.
