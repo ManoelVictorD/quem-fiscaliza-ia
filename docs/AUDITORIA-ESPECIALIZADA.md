@@ -35,3 +35,31 @@ no nascimento.
 | Falha de rede e API sombra A132 | injecao repetivel e inventario reconciliado | `tests/rede-inventario.test.js` | contemplado |
 | Catalogo A57 a A64 | matriz viva no modelo de ameacas | `THREAT-MODEL.md` | contemplado |
 | Honestidade de fonte | ainda nao e lei e autoridade a confirmar como invariante | `tests/fiscalizacao.test.js`, `scripts/fuzz.mjs` | contemplado |
+
+## 2026-12-22: AUD-04 CLS corrigido (auditoria especializada 05:30)
+
+Reprovacao: CLS acima de 0,1 servindo o snapshot local sem
+interceptacao: mobile 390 CLS 0,135 (SECTION.fonte) e, na remedicao
+da correcao, 1024 CLS 0,144 e 1920 CLS 0,025. Causa: bussola de
+cenarios, alertas de tramitacao, opcoes dos selects, mapa, tabela de
+preparacao, resumo e trilha nasciam vazios no HTML e so o JavaScript
+os preenchia, empurrando a secao da fonte apos a primeira pintura.
+
+Correcao: estado inicial pre-renderizado no `index.html` identico ao
+que o `src/main.js` gera para o perfil padrao (cenarios, alertas,
+opcoes, cartoes do mapa, linhas da tabela, resumo, estado e trilha;
+carregando nasce oculto) e o JS limpa os selects antes de repovoar,
+sem duplicar opcoes. Funcionalidade, conteudo e acessibilidade
+mantidos; sem JS o conteudo inicial ja e legivel.
+
+Evidencia: CLS local servido (Chromium headless, sem interceptacao)
+antes 320/390/768/1024/1440/1920 = 0 / 0,135 / 0 / 0,144 / 0 / 0,025;
+depois = 0 em todas as seis larguras, overflowX 0, console sem erro
+e axe sem violacao critica ou seria em todas. Regressao nomeada
+`cls-fonte-deslocada` em `tests/regressao-cls-fonte-vazia.test.js`;
+suite verde (21 testes), lint, design-lint, perf-budget,
+format-check e typecheck verdes.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 acessibilidade e performance | PASSA apos correcao | CLS 0 nas larguras 320, 390, 768, 1024, 1440 e 1920 medido local servido em 2026-12-22, axe sem critica ou seria, regressao `cls-fonte-deslocada` na suite |

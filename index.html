@@ -34,14 +34,14 @@
 <main id="conteúdo" class="grade">
   <aside class="bussola" aria-labelledby="cenario-titulo">
     <h2 id="cenario-titulo">Cenário da tramitação</h2>
-    <div id="cenarios" class="cenarios" role="radiogroup" aria-label="Cenário da tramitação"></div>
+    <div id="cenarios" class="cenarios" role="radiogroup" aria-label="Cenário da tramitação"><label class="cenario"><input type="radio" name="cenario" value="substitutivo-avanca" checked><span><strong>Substitutivo avança como noticiado</strong><small>Conselho Brasileiro de Inteligência Artificial criado, ANPD como secretaria-executiva e unidade setorial, fiscalização com autoridades setoriais e multa de até 2% do faturamento bruto global, sem o teto de R$ 50 milhões (notícia de 16 e 17/12/2026).</small></span></label><label class="cenario"><input type="radio" name="cenario" value="texto-muda"><span><strong>Texto muda na tramitação</strong><small>Qualquer mudanca no substitutivo pode trocar quem fiscaliza, o papel da ANPD ou o desenho da multa. Nada disso esta fechado enquanto não virar lei.</small></span></label><label class="cenario"><input type="radio" name="cenario" value="nao-avanca"><span><strong>Não avança ou demora</strong><small>Sem lei nova, valem as regras ja vigentes de cada setor e a LGPD com a ANPD no papel atual. O mapa vira vigilancia de tramitação, não adequação a regra futura.</small></span></label></div>
     <section class="fonte" aria-labelledby="fonte-titulo">
       <h3 id="fonte-titulo">Fonte, data e limite</h3>
       <p id="fonte-texto">PL 2.338/2023 (Marco Legal da Inteligência Artificial). Parecer apresentado em 16 e 17/12/2026, votação remarcada para 21/12/2026. Fontes: Convergência Digital e Teletime, 16 e 17/12/2026. Recorte registrado em 20/12/2026, válido para revisão até 20/03/2027. O substitutivo do PL 2.338/2023 ainda não é lei. Este mapa mostra o fiscalizador provável pelo desenho noticiado em 16 e 17/12/2026 e o que preparar em cada cenário. Confira a tramitação oficial antes de decidir; não é parecer jurídico. Autoridade que a fonte não nomeia aparece como a confirmar; o mapa não inventa fiscalizador.</p>
     </section>
     <section aria-labelledby="alerta-titulo">
       <h3 id="alerta-titulo">Alerta de tramitação</h3>
-      <div id="alertas-tramitacao" aria-live="polite"></div>
+      <div id="alertas-tramitacao" aria-live="polite"><p class="alerta">A votação estava remarcada para 21/12/2026 (1 dia atrás). Confira o resultado e atualize o cenário.</p></div>
     </section>
   </aside>
   <div class="mapa">
@@ -50,10 +50,10 @@
       <form id="form-perfil">
         <div class="duas-colunas">
           <label>Setor da empresa
-            <select id="setor" name="setor"></select>
+            <select id="setor" name="setor"><option value="telecomunicacoes">Telecomunicações</option><option value="financeiro">Financeiro e pagamentos</option><option value="saude">Saúde</option><option value="energia">Energia</option><option value="transporte">Transporte e logística</option><option value="educacao">Educação</option><option value="comercio">Comércio e varejo</option><option value="tecnologia">Tecnologia e plataformas</option><option value="setor-publico">Setor público</option><option value="geral">Outro ou ainda não sei</option></select>
           </label>
           <label>Uso principal de IA Aplicada
-            <select id="uso" name="uso"></select>
+            <select id="uso" name="uso"><option value="atendimento">Atendimento ao público (chat, voz, triagem)</option><option value="decisao">Decisão automatizada sobre pessoas (crédito, seleção, preço)</option><option value="biometria">Biometria e identificação</option><option value="conteudo">Geração de conteúdo para o público</option><option value="produto">IA Aplicada dentro do produto vendido ao cliente</option><option value="interno">Uso interno de apoio à equipe</option></select>
           </label>
         </div>
         <fieldset>
@@ -64,24 +64,24 @@
           <label class="caixa"><input type="checkbox" id="fornecedorExterno"> Depende de fornecedor externo de IA Aplicada</label>
         </fieldset>
         <button type="submit" class="botao botao-forte">Desenhar meu mapa</button>
-        <p class="estado" id="estado-perfil" role="status"></p>
+        <p class="estado" id="estado-perfil" role="status">Mapa desenhado para Telecomunicações no cenário "Substitutivo avança como noticiado". Ainda não é lei.</p>
       </form>
     </section>
     <section aria-labelledby="resultado-titulo" class="painel">
       <h2 id="resultado-titulo">O mapa</h2>
-      <p class="carregando" id="carregando-obrigacoes" role="status">Desenhando o mapa a partir da fonte registrada...</p>
-      <div class="jurisdicoes" id="jurisdicoes" aria-live="polite"></div>
-      <p class="muda" id="o-que-muda"></p>
+      <p class="carregando" id="carregando-obrigacoes" role="status" hidden>Desenhando o mapa a partir da fonte registrada...</p>
+      <div class="jurisdicoes" id="jurisdicoes" aria-live="polite"><article class="jurisdicao"><h3>Fiscalizador provável</h3><p class="jurisdicao-valor">Anatel, citada na notícia como exemplo de autoridade setorial fiscalizadora</p><p class="jurisdicao-nota">Nomeado na notícia como exemplo setorial. Ainda depende do texto virar lei.</p></article><article class="jurisdicao"><h3>Conselho e ANPD</h3><p class="jurisdicao-valor">Conselho Brasileiro de Inteligência Artificial (criação proposta no substitutivo). ANPD como secretaria-executiva e unidade setorial (desenho proposto).</p><p class="jurisdicao-nota">Desenho do substitutivo noticiado em 16 e 17/12/2026.</p></article><article class="jurisdicao"><h3>Sanção noticiada</h3><p class="jurisdicao-valor">Multa de até 2% do faturamento bruto global, sem o teto de R$ 50 milhões (desenho noticiado em 16 e 17/12/2026, ainda não é lei)</p><p class="jurisdicao-nota">Exposição estimada do seu perfil: baixa. Estimativa de preparação, não cálculo de multa.</p></article></div>
+      <p class="muda" id="o-que-muda">Se o texto mudar: Prepare o dossiê para a autoridade do seu setor, não só para a ANPD: inventário de usos, responsável nomeado e prova de governança prontos para o fiscalizador setorial.</p>
     </section>
     <section aria-labelledby="obrigacoes-titulo" class="painel">
       <h2 id="obrigacoes-titulo">Preparação derivada</h2>
       <p class="explica">Nada aqui é obrigação vigente: é preparação ordenada por data de revisão, para não preparar a adequação para o órgão errado.</p>
-      <div class="resumo" id="resumo" aria-live="polite"></div>
+      <div class="resumo" id="resumo" aria-live="polite"><p>6 frentes de preparação, 0 de relevância alta, 0 já com tarefa. Prontidão das tarefas: 0 de 0 concluídas (0%).</p></div>
       <div class="tabela-rolagem">
         <table>
           <caption>Uma linha por frente do desenho noticiado. Data sem confirmação na fonte é revisão programada e aparece marcada.</caption>
           <thead><tr><th scope="col">Frente</th><th scope="col">Relevância</th><th scope="col">Revisar até</th><th scope="col">Responsável sugerido</th><th scope="col">Ação</th><th scope="col">Virar tarefa</th></tr></thead>
-          <tbody id="corpo-obrigacoes"></tbody>
+          <tbody id="corpo-obrigacoes"><tr><td><strong>Tramitação: votação remarcada para 21/12/2026</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>21/12/2026 (há 1 dia)</td><td>Jurídico ou DPO</td><td>Conferir o resultado da votação e o texto que seguiu; atualizar o cenário escolhido e registrar fonte e data da conferência.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr><tr><td><strong>ANPD como secretaria-executiva e unidade setorial (proposto)</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>20/01/2027 (em 29 dias)<span class="selo"> revisão programada</span></td><td>DPO ou encarregado</td><td>Separar o que continua com a ANPD (dados pessoais, LGPD) do que passaria a autoridade setorial, sem abandonar a conformidade atual.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr><tr><td><strong>Conselho Brasileiro de Inteligência Artificial (criação proposta)</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>20/01/2027 (em 29 dias)<span class="selo"> revisão programada</span></td><td>Jurídico ou DPO</td><td>Acompanhar composição e competências do conselho proposto e registrar quem decide o quê no seu setor.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr><tr><td><strong>Fiscalização com autoridades setoriais, como a Anatel (proposto)</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>20/01/2027 (em 29 dias)<span class="selo"> revisão programada</span></td><td>DPO com apoio de engenharia</td><td>Montar o dossiê de IA Aplicada pensando no fiscalizador do seu setor: inventário de usos, finalidade, dados, responsável e canal de contestação.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr><tr><td><strong>Inventário de usos de IA Aplicada (preparação que serve em todo cenário)</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>20/01/2027 (em 29 dias)<span class="selo"> revisão programada</span></td><td>DPO com as áreas de negócio</td><td>Listar cada uso, fornecedor, dados tratados, quem decide e quem responde; sem inventário não ha mapa de fiscalizador confiavel.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr><tr><td><strong>Multa proposta de até 2% do faturamento bruto global, sem teto de R$ 50 milhões</strong></td><td><span class="relevancia relevancia-media">média</span></td><td>20/01/2027 (em 29 dias)<span class="selo"> revisão programada</span></td><td>Financeiro com jurídico</td><td>Estimar a exposição pelo faturamento global da empresa e priorizar os usos de maior impacto sobre pessoas; número é do desenho noticiado, não de lei vigente.</td><td><button type="button" class="botao botao-pequeno">Criar tarefa</button></td></tr></tbody>
         </table>
       </div>
       <p class="vazio" id="vazio-obrigacoes" hidden>Nenhuma frente derivada ainda. Desenhe o mapa acima.</p>
@@ -106,8 +106,8 @@
     </section>
     <section aria-labelledby="trilha-titulo" class="painel">
       <h2 id="trilha-titulo">Trilha de prova</h2>
-      <ol class="trilha" id="lista-trilha"></ol>
-      <p class="vazio" id="vazio-trilha">A trilha nasce com a primeira ação registrada.</p>
+      <ol class="trilha" id="lista-trilha"><li>#1 mapa.desenhado: abertura: telecomunicacoes/atendimento/substitutivo-avanca [hash 000000000000]</li></ol>
+      <p class="vazio" id="vazio-trilha" hidden>A trilha nasce com a primeira ação registrada.</p>
     </section>
   </div>
 </main>

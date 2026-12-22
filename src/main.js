@@ -214,6 +214,10 @@ function desenhar(motivo) {
 }
 
 function iniciar() {
+  // O HTML nasce pré-renderizado com o estado inicial (anti-CLS, AUD-04
+  // 2026-12-22); limpar antes de repovoar para não duplicar opções.
+  $("setor").replaceChildren();
+  $("uso").replaceChildren();
   for (const s of SETORES) {
     const opcao = el("option", s.rotulo);
     opcao.value = s.id;
