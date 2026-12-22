@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem Fiscaliza a IA: o mapa do fiscalizador provável por setor</title>
+<meta name="description" content="SaaS multi-tenant que mapeia, por setor e uso de IA Aplicada, o órgão fiscalizador provável no substitutivo do PL 2.338/2023, a preparação derivada e o alerta de tramitação. Ainda não é lei.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quem Fiscaliza a IA: o mapa do fiscalizador provável por setor">
+<meta property="og:description" content="Setor e uso de IA Aplicada entram; sai o fiscalizador provável, a preparação derivada, o que muda se o texto mudar e o alerta de tramitação. Substitutivo ainda não é lei.">
+<meta property="og:url" content="https://manoelvictord.github.io/quem-fiscaliza-ia/">
+<meta property="og:image" content="https://manoelvictord.github.io/quem-fiscaliza-ia/public/screenshots/quem-fiscaliza-desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Quem Fiscaliza a IA","url":"https://manoelvictord.github.io/quem-fiscaliza-ia/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Mapa do fiscalizador provável da IA Aplicada por setor no substitutivo do PL 2.338/2023, com preparação derivada e alerta de tramitação.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-inner">
+    <p class="coord">Cartografia de jurisdição · PL 2.338/2023 · dezembro de 2026</p>
+    <h1>Quem fiscaliza <span>a IA?</span></h1>
+    <p class="subtitulo">O parecer do substitutivo, apresentado em 16 e 17/12/2026, cria o Conselho Brasileiro de Inteligência Artificial, move a ANPD para secretaria-executiva e unidade setorial e deixa a fiscalização com autoridades setoriais, como a Anatel. Este mapa mostra onde o seu setor cai, sem fingir que já é lei.</p>
+    <p class="aviso-lei" role="note"><strong>Ainda não é lei.</strong> Substitutivo em tramitação, votação remarcada para 21/12/2026. Fonte: Convergência Digital e Teletime, 16 e 17/12/2026.</p>
+  </div>
+</header>
+<main id="conteúdo" class="grade">
+  <aside class="bussola" aria-labelledby="cenario-titulo">
+    <h2 id="cenario-titulo">Cenário da tramitação</h2>
+    <div id="cenarios" class="cenarios" role="radiogroup" aria-label="Cenário da tramitação"></div>
+    <section class="fonte" aria-labelledby="fonte-titulo">
+      <h3 id="fonte-titulo">Fonte, data e limite</h3>
+      <p id="fonte-texto">PL 2.338/2023 (Marco Legal da Inteligência Artificial). Parecer apresentado em 16 e 17/12/2026, votação remarcada para 21/12/2026. Fontes: Convergência Digital e Teletime, 16 e 17/12/2026. Recorte registrado em 20/12/2026, válido para revisão até 20/03/2027. O substitutivo do PL 2.338/2023 ainda não é lei. Este mapa mostra o fiscalizador provável pelo desenho noticiado em 16 e 17/12/2026 e o que preparar em cada cenário. Confira a tramitação oficial antes de decidir; não é parecer jurídico. Autoridade que a fonte não nomeia aparece como a confirmar; o mapa não inventa fiscalizador.</p>
+    </section>
+    <section aria-labelledby="alerta-titulo">
+      <h3 id="alerta-titulo">Alerta de tramitação</h3>
+      <div id="alertas-tramitacao" aria-live="polite"></div>
+    </section>
+  </aside>
+  <div class="mapa">
+    <section aria-labelledby="perfil-titulo" class="painel">
+      <h2 id="perfil-titulo">Seu setor, seu uso de IA Aplicada</h2>
+      <form id="form-perfil">
+        <div class="duas-colunas">
+          <label>Setor da empresa
+            <select id="setor" name="setor"></select>
+          </label>
+          <label>Uso principal de IA Aplicada
+            <select id="uso" name="uso"></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>O que aumenta a exposição</legend>
+          <label class="caixa"><input type="checkbox" id="dadosSensiveis"> Trata dados sensíveis</label>
+          <label class="caixa"><input type="checkbox" id="decideSobrePessoas"> Decide sobre pessoas (crédito, seleção, preço)</label>
+          <label class="caixa"><input type="checkbox" id="atendePublico"> Atende o público com IA Aplicada</label>
+          <label class="caixa"><input type="checkbox" id="fornecedorExterno"> Depende de fornecedor externo de IA Aplicada</label>
+        </fieldset>
+        <button type="submit" class="botao botao-forte">Desenhar meu mapa</button>
+        <p class="estado" id="estado-perfil" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="resultado-titulo" class="painel">
+      <h2 id="resultado-titulo">O mapa</h2>
+      <p class="carregando" id="carregando-obrigacoes" role="status">Desenhando o mapa a partir da fonte registrada...</p>
+      <div class="jurisdicoes" id="jurisdicoes" aria-live="polite"></div>
+      <p class="muda" id="o-que-muda"></p>
+    </section>
+    <section aria-labelledby="obrigacoes-titulo" class="painel">
+      <h2 id="obrigacoes-titulo">Preparação derivada</h2>
+      <p class="explica">Nada aqui é obrigação vigente: é preparação ordenada por data de revisão, para não preparar a adequação para o órgão errado.</p>
+      <div class="resumo" id="resumo" aria-live="polite"></div>
+      <div class="tabela-rolagem">
+        <table>
+          <caption>Uma linha por frente do desenho noticiado. Data sem confirmação na fonte é revisão programada e aparece marcada.</caption>
+          <thead><tr><th scope="col">Frente</th><th scope="col">Relevância</th><th scope="col">Revisar até</th><th scope="col">Responsável sugerido</th><th scope="col">Ação</th><th scope="col">Virar tarefa</th></tr></thead>
+          <tbody id="corpo-obrigacoes"></tbody>
+        </table>
+      </div>
+      <p class="vazio" id="vazio-obrigacoes" hidden>Nenhuma frente derivada ainda. Desenhe o mapa acima.</p>
+      <div class="acoes">
+        <button type="button" class="botao" id="exportar-csv">Exportar CSV</button>
+        <button type="button" class="botao" id="exportar-json">Exportar prova em JSON</button>
+      </div>
+    </section>
+    <section aria-labelledby="tarefas-titulo" class="painel">
+      <h2 id="tarefas-titulo">Tarefas da empresa fictícia de demonstração</h2>
+      <p class="explica">Na demonstração pública as tarefas ficam neste navegador, sem dado real. No servidor multi-tenant elas vivem isoladas por empresa, com papéis e trilha encadeada por hash.</p>
+      <div id="alertas" aria-live="polite"></div>
+      <ul class="tarefas" id="lista-tarefas"></ul>
+      <p class="vazio" id="vazio-tarefas">Nenhuma tarefa ainda. Transforme uma frente acima em tarefa.</p>
+      <form id="form-tarefa">
+        <label>Título da tarefa <input id="tarefa-título" required minlength="4" maxlength="180" placeholder="Ex.: conferir o resultado da votação"></label>
+        <label>Prazo <input id="tarefa-prazo" type="date" required value="2027-01-20"></label>
+        <label>Responsável <input id="tarefa-responsável" maxlength="80" placeholder="Nome ou área"></label>
+        <button type="submit" class="botao botao-forte">Adicionar tarefa</button>
+        <p class="estado" id="estado-tarefa" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="trilha-titulo" class="painel">
+      <h2 id="trilha-titulo">Trilha de prova</h2>
+      <ol class="trilha" id="lista-trilha"></ol>
+      <p class="vazio" id="vazio-trilha">A trilha nasce com a primeira ação registrada.</p>
+    </section>
+  </div>
+</main>
+<footer class="rodape">
+  <p>Quem Fiscaliza a IA, código aberto MIT. Mapa de preparação regulatória: não é parecer jurídico, não fala por nenhum órgão e não promete resultado de fiscalização. O substitutivo do PL 2.338/2023 ainda não é lei; confira a tramitação oficial antes de decidir.</p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

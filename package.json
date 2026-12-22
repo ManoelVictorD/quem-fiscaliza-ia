@@ -1,0 +1,29 @@
+{
+  "name": "quem-fiscaliza-ia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SaaS multi-tenant que mapeia o órgão fiscalizador provável da IA Aplicada por setor no substitutivo do PL 2.338/2023, com preparação derivada e alerta de tramitação. Ainda não é lei.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-lines=93 --test-coverage-branches=81 --test-coverage-functions=94 --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js",
+    "lint": "node scripts/lint.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "mutation": "node scripts/mutation-check.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "format-check": "node scripts/format-check.mjs",
+    "qa:visual": "node scripts/qa-visual.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}
