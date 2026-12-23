@@ -16,3 +16,23 @@ o sistema e que falhou. Fonte do criterio: Google SRE Book, capitulo
 15, Postmortem Culture, inserido no catalogo em 2026-12-22. Superficie
 operada aqui: servidor local multi-tenant e demonstracao estatica. A licao vira criterio, teste ou trava
 quando couber, e o registro fica ligado ao commit da correcao.
+
+## Rollback do servidor e da demonstração
+
+A demonstração é estática: voltar é republicar o commit anterior pelo
+workflow de Pages. O servidor de `src/server.mjs` não guarda estado
+durável e reiniciar limpa os tenants em memória, por isso exporte a
+prova antes de qualquer rollback operacional. Depois do retorno,
+subir com `npm start`, conferir `GET /api/saude`, rodar `npm run test`
+e registrar causa e correção no CHANGELOG. Se o retorno foi por
+tramitação nova do PL 2.338/2023, a semente só volta com a tramitação
+oficial reconferida, com fonte e data novas, nunca com a validade
+apenas esticada.
+
+## Escalação e papéis
+
+Quem mantém é o dono do repositório. Defeito comum vai para issue com
+o passo a passo; fato legislativo pede a fonte oficial citada; falha
+de segurança e incidente de isolamento seguem o relato privado do
+SECURITY.md, com a exportação de prova preservada. Incidente relevante
+fechado ganha postmortem sem culpa com dono e prazo.
