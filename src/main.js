@@ -263,8 +263,8 @@ function iniciar() {
       titulo.setAttribute("aria-invalid", tituloOk ? "false" : "true");
       prazo.setAttribute("aria-invalid", tituloOk ? "true" : "false");
       $("estado-tarefa").textContent = tituloOk
-        ? "Prazo inválido: informe uma data válida, por exemplo 20/01/2027."
-        : "Título inválido: escreva pelo menos 4 letras, por exemplo conferir a votação.";
+        ? "Tarefa inválida: informe um prazo válido, por exemplo 20/01/2027."
+        : "Tarefa inválida: escreva um título com pelo menos 4 letras, por exemplo conferir a votação.";
       (tituloOk ? prazo : titulo).focus();
     }
   });
