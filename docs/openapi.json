@@ -1,0 +1,593 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quem Fiscaliza a IA",
+    "version": "1.0.0",
+    "description": "Mapa do fiscalizador provavel por setor no substitutivo do PL 2.338/2023. Ainda nao e lei."
+  },
+  "paths": {
+    "/api/saude": {
+      "get": {
+        "summary": "Saude publica",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        }
+      }
+    },
+    "/api/mapa": {
+      "get": {
+        "summary": "Fonte e frentes do tenant",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/obrigacoes": {
+      "get": {
+        "summary": "Mapa do fiscalizador provavel e preparacao derivada",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/itens": {
+      "post": {
+        "summary": "Cadastra frente confirmada com fonte",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/tarefas": {
+      "get": {
+        "summary": "Lista tarefas e alertas",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Cria tarefa, 409 se duplicada aberta",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/tarefas/{id}": {
+      "patch": {
+        "summary": "Atualiza tarefa com If-Match opcional",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Remove tarefa com If-Match opcional",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/trilha": {
+      "get": {
+        "summary": "Trilha encadeada por SHA-256",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/exportar": {
+      "get": {
+        "summary": "Exporta fonte, frentes, tarefas e trilha",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/tenant": {
+      "delete": {
+        "summary": "Purga o tenant, so admin",
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "400": {
+            "description": "entrada invalida"
+          },
+          "401": {
+            "description": "sem tenant valido"
+          },
+          "403": {
+            "description": "papel sem escrita"
+          },
+          "404": {
+            "description": "fora do tenant ou rota inexistente"
+          },
+          "409": {
+            "description": "duplicada"
+          },
+          "412": {
+            "description": "If-Match divergente"
+          },
+          "429": {
+            "description": "limite de requisicoes"
+          }
+        },
+        "parameters": [
+          {
+            "name": "x-tenant",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "operador",
+                "leitor"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

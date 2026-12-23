@@ -40,3 +40,29 @@ tenant enxerga dado de outro tenant.
 - Isolamento multi-tenant e papéis provados por teste HTTP adversarial
   no CI, com empresa fictícia na demonstração e sem dado real.
 - Acessível por teclado, com foco visível e movimento reduzido.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, produto (ESP-01)
+
+Arvore de oportunidade e solucao (OST, Teresa Torres): resultado ligado a North Star, mapa desenhado com setor, uso, cenario e prova exportada. Oportunidades derivadas da dor: a fiscalizacao fica com autoridades setoriais sem mapa por setor; preparar para o orgao errado gasta o orcamento; manchete nao diz o que preparar. Solucoes comparadas: mapa do fiscalizador provavel por setor e uso com cenario e preparacao derivada (adotada); lista generica de obrigacoes da LGPD (descartada, nao responde quem fiscaliza); espera ate virar lei (descartada, preparacao leva meses). Teste de suposicao: desenhar o mapa de um setor e exportar a prova; hipotese de aceite: o mapa nomeia fiscalizador provavel, cenario e preparacao sem afirmar lei vigente, a medir com quem usa.
+
+Classificacao de Kano (Kano e outros, 1984), hipotese sem amostra coletada e sem coeficiente inventado, a validar com quem usa. Obrigatoria incompleta reprova o lancamento; indiferente e reversa nao entram sem justificativa registrada.
+
+| Funcionalidade | Classe de Kano |
+|---|---|
+| Fiscalizador provavel com fonte e data | Obrigatória |
+| Aviso de que ainda nao e lei sempre visivel | Obrigatória |
+| Isolamento entre tenants provado | Obrigatória |
+| Tres cenarios de tramitacao com preparacao derivada | Desempenho |
+| Exportacao CSV e JSON com trilha encadeada | Desempenho |
+| Alerta de tramitacao com data de conferencia | Atrativa |
+| Prontidao derivada das tarefas | Atrativa |
+| Painel de vaidade sem preparacao | Indiferente |
+| Afirmar fiscalizador confirmado sem fonte | Reversa |
+
+Priorizacao por custo de atraso dividido pela duracao (CD3, Reinertsen): fila ordenada pela razao entre custo de atrasar e duracao ate resultado utilizavel. Sem medicao de custo por semana neste repositorio, nenhum numero e inventado; a ordem abaixo declara o motivo do custo e a classe de duracao, e vira numero quando houver base medida.
+
+| Ordem | Item | Custo de atrasar | Duracao |
+|---|---|---|---|
+| 1 | Frescor da tramitacao e da fonte | cenario velho prepara para o orgao errado | curta |
+| 2 | Novos setores no mapa | cada setor destrava um segmento regulado | media |
+| 3 | Integracao de alerta por e-mail | amplia o aviso sem mudar o mapa | media |

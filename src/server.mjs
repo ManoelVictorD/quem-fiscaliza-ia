@@ -56,9 +56,10 @@ function registrar(tenant, ator, acao, detalhe) {
   return registro;
 }
 
-function responder(res, status, corpo, tipo = "application/json; charset=utf-8") {
+function responder(res, status, corpo, tipo = "application/json; charset=utf-8", extras = {}) {
   const dados = tipo.startsWith("application/json") ? JSON.stringify(corpo) : corpo;
   res.writeHead(status, {
+    ...extras,
     "content-type": tipo,
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
@@ -69,6 +70,18 @@ function responder(res, status, corpo, tipo = "application/json; charset=utf-8")
 
 function erro(res, status, codigo) {
   responder(res, status, { erro: codigo });
+}
+
+// ETag forte da tarefa para concorrencia otimista (RFC 9110, If-Match).
+function etagTarefa(tarefa) {
+  return '"' + createHash("sha256").update(JSON.stringify(tarefa)).digest("hex") + '"';
+}
+
+function ifMatchDivergente(req, tarefa) {
+  const enviado = req.headers["if-match"];
+  if (enviado === undefined) return false;
+  const atual = etagTarefa(tarefa);
+  return !String(enviado).split(",").map((v) => v.trim()).some((v) => v === "*" || v === atual);
 }
 
 async function lerCorpo(req) {
@@ -206,12 +219,13 @@ export function criarServidor(estado = criarEstado()) {
         const tarefa = { id: randomUUID(), ...dados, status: "aberta", criadaEm: new Date().toISOString() };
         tenant.tarefas.push(tarefa);
         registrar(tenant, ator, "tarefa.criada", tarefa.titulo);
-        return responder(res, 201, tarefa);
+        return responder(res, 201, tarefa, undefined, { etag: etagTarefa(tarefa) });
       }
       const mTarefa = caminho.match(/^\/api\/tarefas\/([0-9a-f-]{36})$/);
       if (mTarefa && req.method === "PATCH") {
         const tarefa = tenant.tarefas.find((t) => t.id === mTarefa[1]);
         if (!tarefa) return erro(res, 404, "nao_encontrado");
+        if (ifMatchDivergente(req, tarefa)) return erro(res, 412, "precondicao_falhou");
         const corpo = await lerCorpo(req);
         if (corpo.status !== undefined) {
           if (!["aberta", "em-andamento", "concluida"].includes(corpo.status)) {
@@ -223,11 +237,12 @@ export function criarServidor(estado = criarEstado()) {
           tarefa.responsavel = String(corpo.responsavel).trim().slice(0, 80) || null;
         }
         registrar(tenant, ator, "tarefa.atualizada", `${tarefa.titulo} -> ${tarefa.status}`);
-        return responder(res, 200, tarefa);
+        return responder(res, 200, tarefa, undefined, { etag: etagTarefa(tarefa) });
       }
       if (mTarefa && req.method === "DELETE") {
         const idx = tenant.tarefas.findIndex((t) => t.id === mTarefa[1]);
         if (idx < 0) return erro(res, 404, "nao_encontrado");
+        if (ifMatchDivergente(req, tenant.tarefas[idx])) return erro(res, 412, "precondicao_falhou");
         const [removida] = tenant.tarefas.splice(idx, 1);
         registrar(tenant, ator, "tarefa.removida", removida.titulo);
         return responder(res, 200, { removida: removida.id });

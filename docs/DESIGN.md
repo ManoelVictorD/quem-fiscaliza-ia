@@ -66,3 +66,13 @@ Palatino contra Georgia, fundo pontilhado de mapa contra linhas de
 caderno), x alto-risco-ou-nao 0,37 e x memoria-sem-chave 0,48.
 Varredura de sinais de padrão de IA em index.html e README.md sem
 reprovação. Descritor versionado em `docs/interface-descritor.json`.
+
+## Passada ESP-01 a ESP-07 de 2026-12-23, UX e front (ESP-03 e ESP-04)
+
+Mapa de jornada (Gibbons, Nielsen Norman Group): ator, dono de PME, juridico ou DPO de setor regulado. Fases: informar setor e uso; ver o fiscalizador provavel; trocar o cenario; gerar tarefas de preparacao; exportar a prova. Pontos de dor e oportunidade: dor maior na incerteza do cenario; alivio ao ver o que muda na preparacao em cada cenario, com fonte. Sem evidencia inventada: jornada desenhada do fluxo real do produto, a validar com quem usa.
+
+Percurso cognitivo (Nielsen Norman Group) da tarefa principal, desenhar o mapa do proprio setor e gerar a preparacao, com as quatro perguntas em cada passo: a pessoa tenta alcancar o efeito certo; percebe que a acao esta disponivel; associa a acao ao efeito; entende o retorno e sabe que avancou. Falha em qualquer pergunta reprova o passo e corrige antes de fechar o fluxo; o fluxo atual responde as quatro com rotulo em pt-BR, alvo de toque e retorno de estado visivel, conferido contra a interface existente nesta passada.
+
+Divulgacao progressiva em dois niveis: o mapa mostra fiscalizador, cenario e preparacao; fonte completa e trilha abrem sob demanda. Sobreposicao nao modal: nao ha menu ou dica flutuante; quando houver, Popover API nativa com popovertarget e Escape, com alternativa em fluxo. Card sorting e tree testing: N/A sem navegacao profunda a fechar, a pagina e um mapa com secoes nomeadas.
+
+Camadas de cascata CSS (MDN): ordem de camadas declarada uma unica vez na folha de entrada e regra de projeto dentro de camada nomeada, aplicado nesta passada; estilo fora de camada so com justificativa registrada aqui, e nao ha CSS de terceiro nesta interface. View Transitions e bfcache: progressive enhancement sem quebrar o fluxo, nenhum dos dois e requisito da tarefa principal; pagina estatica ou de uma tela nao ganha transicao que esconda estado.

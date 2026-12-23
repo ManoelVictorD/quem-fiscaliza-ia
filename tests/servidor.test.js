@@ -84,3 +84,33 @@ test("entrada hostil: JSON inválido, corpo grande e travessia de caminho", asyn
     assert.equal(pagina.headers.get("x-frame-options"), "DENY");
   });
 });
+
+test("concorrencia otimista: If-Match divergente e 412 sem aplicar", async () => {
+  await comServidor(async (base) => {
+    const criada = await fetch(`${base}/api/tarefas`, {
+      method: "POST", headers: cab("empresa-a"),
+      body: JSON.stringify({ titulo: "Revisar o mapa", prazo: "2027-01-20" }),
+    });
+    assert.equal(criada.status, 201);
+    const etag = criada.headers.get("etag");
+    assert.match(etag, /^"[0-9a-f]{64}"$/);
+    const tarefa = await criada.json();
+    const velha = await fetch(`${base}/api/tarefas/${tarefa.id}`, {
+      method: "PATCH", headers: { ...cab("empresa-a"), "if-match": '"velha"' },
+      body: JSON.stringify({ status: "concluida" }),
+    });
+    assert.equal(velha.status, 412);
+    const lista = await (await fetch(`${base}/api/tarefas`, { headers: cab("empresa-a") })).json();
+    assert.equal(lista.tarefas[0].status, "aberta");
+    const boa = await fetch(`${base}/api/tarefas/${tarefa.id}`, {
+      method: "PATCH", headers: { ...cab("empresa-a"), "if-match": etag },
+      body: JSON.stringify({ status: "em-andamento" }),
+    });
+    assert.equal(boa.status, 200);
+    assert.notEqual(boa.headers.get("etag"), etag);
+    const removerVelha = await fetch(`${base}/api/tarefas/${tarefa.id}`, {
+      method: "DELETE", headers: { ...cab("empresa-a"), "if-match": etag },
+    });
+    assert.equal(removerVelha.status, 412);
+  });
+});

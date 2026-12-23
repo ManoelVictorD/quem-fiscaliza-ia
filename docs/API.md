@@ -20,3 +20,10 @@ Erros: 400 entrada inválida, 401 sem tenant válido, 403 papel sem escrita,
 404 fora do tenant ou rota inexistente, 409 duplicada, 429 limite de
 requisições. O mapa sempre carrega `aindaNaoEhLei: true` enquanto o
 substitutivo não virar lei.
+
+Concorrencia otimista (RFC 9110): criar e atualizar tarefa devolve ETag
+forte da tarefa. PATCH e DELETE de /api/tarefas/:id aceitam If-Match;
+etiqueta divergente responde 412 sem aplicar a escrita. Sem If-Match o
+comportamento anterior se mantem. Contrato versionado em
+docs/openapi.json; rota nova ou removida atualiza o contrato e o
+inventario de rede testado na mesma passada.

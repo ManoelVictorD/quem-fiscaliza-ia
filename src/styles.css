@@ -1,3 +1,5 @@
+@layer app;
+@layer app {
 :root{
   --osso:#f4ece2; --osso-2:#eadfcd; --vinho:#2b1220; --vinho-2:#571f38;
   --tinta:#2a1c22; --tinta-suave:#5c4750; --linha:#cbb59b; --cobre:#a65a2e;
@@ -110,4 +112,5 @@ th{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spaci
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 }
