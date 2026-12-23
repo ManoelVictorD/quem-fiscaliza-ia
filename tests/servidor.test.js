@@ -114,3 +114,22 @@ test("concorrencia otimista: If-Match divergente e 412 sem aplicar", async () =>
     assert.equal(removerVelha.status, 412);
   });
 });
+
+test("engano de cache: sufixo estatico em rota autenticada nao vaza nem cacheia", async () => {
+  await comServidor(async (base) => {
+    const criada = await fetch(`${base}/api/tarefas`, {
+      method: "POST", headers: cab("empresa-a"),
+      body: JSON.stringify({ titulo: "Dado do tenant", prazo: "2027-01-20" }),
+    });
+    assert.equal(criada.status, 201);
+    assert.equal(criada.headers.get("cache-control"), "no-store");
+    for (const caminho of ["/api/tarefas.css", "/api/exportar.css", "/api/tarefas/extra.css"]) {
+      const r = await fetch(`${base}${caminho}`, { headers: cab("empresa-a") });
+      assert.equal(r.status, 404, caminho);
+      assert.equal(r.headers.get("cache-control"), "no-store", caminho);
+      assert.ok(!(await r.text()).includes("Dado do tenant"), caminho);
+    }
+    const lista = await fetch(`${base}/api/tarefas`, { headers: cab("empresa-a") });
+    assert.equal(lista.headers.get("cache-control"), "no-store");
+  });
+});

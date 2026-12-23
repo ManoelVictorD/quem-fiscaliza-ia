@@ -63,3 +63,21 @@ Base conferida ao vivo no HEAD remoto `83724b0bf5ba7e95f0d657d88aa5a5e6c289bd30`
 | ESP-05 | Back-end/API | PASSA | PASSA aplicado nesta passada: contrato OpenAPI versionado em docs/openapi.json cobrindo as rotas de docs/API.md e concorrencia otimista com ETag forte da tarefa e If-Match em PATCH e DELETE de /api/tarefas/:id, divergencia responde 412 sem aplicar a escrita, com teste em tests/servidor.test.js. Sem If-Match o comportamento anterior se mantem para cliente simples. Deteccao de quebra de contrato: rota nova ou removida reprova no inventario de rede testado e exige atualizar o OpenAPI na mesma passada; oasdiff nao instalado nesta passada, registrado sem afirmar gate inexistente. |
 | ESP-06 | Dados/BI | PASSA | dicionario com grao, camada semantica de definicao unica e decisao de variacao lenta tipo 2 em docs/DICIONARIO-DE-DADOS.md |
 | ESP-07 | Mobile/PWA | PASSA | manifest completo ou N/A explicito de instalavel e share_target, armazenamento persistente e sincronizacao periodica decididos em docs/MOBILE.md |
+
+## Passada ESP-08 a ESP-14 de 2026-12-23 (13:30, frente lote)
+
+Conferencia sobre o HEAD remoto `c4008b474f1c64d040ea6c9e512918fb3d39d3fd` lido ao vivo antes de
+editar, com snapshot local identico e diff vazio. Catalogo de boas
+praticas, secoes ESP-08 a ESP-14, cruzado pratica a pratica contra a
+superficie real: servidor local multi-tenant e demonstracao estatica. Veredito sem prova nao conta; N/A so
+por superficie inexistente, com o motivo na linha.
+
+| Codigo | Catalogo para decisao | Veredito e evidencia |
+|---|---|---|
+| ESP-08 Desktop | Electron endurecido e particao de sessao por contexto (inserido em 2026-12-22, documentacao do Electron, session e clearStorageData) | N/A justificado: sem aplicativo desktop empacotado, superficie inexistente |
+| ESP-09 IoT/embarcados | Validacao de todo dado de entrada do dispositivo por tamanho, estrutura e conteudo (inserido em 2026-12-22, ETSI EN 303 645, provisao 5.13) | N/A justificado: sem firmware, sensor ou hardware proprio, superficie inexistente |
+| ESP-10 Cloud/DevOps/SRE | SLO com orcamento de erro, rollback exercitado e postmortem sem culpa (inserido em 2026-12-22, Google SRE Book, capitulo 15) | PASSA: `docs/SLO.md`, `docs/ROLLBACK.md` e `docs/RUNBOOK.md` conferidos, com postmortem sem culpa registrado onde faltava nesta passada |
+| ESP-11 Seguranca ofensiva | Engano de cache web e confusao de caminho pelo caminho real (inserido em 2026-12-22, OWASP Cheat Sheet Series, Web Cache Security) | PASSA aplicado nesta passada: teste em `tests/servidor.test.js` prova que rota autenticada pedida com sufixo estatico (`/api/tarefas.css`, `/api/exportar.css`) responde 404 com Cache-Control no-store, sem dado do tenant, e que a lista autenticada responde no-store |
+| ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: ZAP com fail_action true conferido em `.github/workflows/zap.yml`; sem requirements Python, hash de pip e N/A por superficie inexistente |
+| ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `docs/INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
+| ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |
