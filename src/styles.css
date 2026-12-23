@@ -114,3 +114,31 @@ th{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spaci
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .painel, .caixa, .cenario, .jurisdicao, .tarefas { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .relevancia-alta, .alerta { border: 2px solid Highlight; font-weight: bold; }
+  .relevancia-media, .aviso-lei { border: 2px dashed CanvasText; }
+  .relevancia-baixa, .sem-alerta { border: 1px solid CanvasText; }
+  .tarefa-concluida { font-weight: bold; text-decoration: line-through; }
+  .vazio, .carregando { border: 1px dashed CanvasText; }
+  .selo { border: 1px solid CanvasText; }
+  .pular { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
