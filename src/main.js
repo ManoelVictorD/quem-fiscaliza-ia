@@ -246,6 +246,8 @@ function iniciar() {
         responsavel: $("tarefa-responsável").value,
       });
       tarefas.push({ id: `demo-manual-${tarefas.length + 1}`, ...dados, status: "aberta" });
+      $("tarefa-título").setAttribute("aria-invalid", "false");
+      $("tarefa-prazo").setAttribute("aria-invalid", "false");
       $("estado-tarefa").textContent = "Tarefa adicionada.";
       registrar("tarefa.criada", dados.titulo);
       renderTarefas();
@@ -253,7 +255,17 @@ function iniciar() {
       ev.target.reset();
       $("tarefa-prazo").value = "2027-01-20";
     } catch {
-      $("estado-tarefa").textContent = "Tarefa inválida: título com pelo menos 4 letras e prazo válido.";
+      // WCAG 3.3.3: sugestao de correcao conhecida junto dos campos,
+      // com o campo invalido marcado e focado.
+      const titulo = $("tarefa-título");
+      const prazo = $("tarefa-prazo");
+      const tituloOk = titulo.value.trim().length >= 4;
+      titulo.setAttribute("aria-invalid", tituloOk ? "false" : "true");
+      prazo.setAttribute("aria-invalid", tituloOk ? "true" : "false");
+      $("estado-tarefa").textContent = tituloOk
+        ? "Prazo inválido: informe uma data válida, por exemplo 20/01/2027."
+        : "Título inválido: escreva pelo menos 4 letras, por exemplo conferir a votação.";
+      (tituloOk ? prazo : titulo).focus();
     }
   });
   $("exportar-csv").addEventListener("click", () => {

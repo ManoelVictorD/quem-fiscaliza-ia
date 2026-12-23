@@ -97,8 +97,8 @@
       <ul class="tarefas" id="lista-tarefas"></ul>
       <p class="vazio" id="vazio-tarefas">Nenhuma tarefa ainda. Transforme uma frente acima em tarefa.</p>
       <form id="form-tarefa">
-        <label>Título da tarefa <input id="tarefa-título" required minlength="4" maxlength="180" placeholder="Ex.: conferir o resultado da votação"></label>
-        <label>Prazo <input id="tarefa-prazo" type="date" required value="2027-01-20"></label>
+        <label>Título da tarefa <input id="tarefa-título" required minlength="4" maxlength="180" placeholder="Ex.: conferir o resultado da votação" aria-describedby="estado-tarefa"></label>
+        <label>Prazo <input id="tarefa-prazo" type="date" required value="2027-01-20" aria-describedby="estado-tarefa"></label>
         <label>Responsável <input id="tarefa-responsável" maxlength="80" placeholder="Nome ou área"></label>
         <button type="submit" class="botao botao-forte">Adicionar tarefa</button>
         <p class="estado" id="estado-tarefa" role="status"></p>
