@@ -14,3 +14,14 @@ em 30 dias com 72 h revisa o orcamento. Servidor local: `/api/saude`
 respondendo 200 e limite de requisicoes respondendo 429 com
 Retry-After, nunca fila sem limite. Rollback em `docs/ROLLBACK.md` e
 postmortem sem culpa em `docs/RUNBOOK.md`.
+
+## Caixa-preta e caixa-branca em 31/12/2026
+
+Referência: Google SRE Book, capítulo Monitoring Distributed
+Systems. Sintoma caixa-preta deste produto: a rota /api/saude responder e o mapa por setor carregar para quem usa. Sinal
+caixa-branca correspondente: a trilha de auditoria por tenant, o limite de requisições e os erros nomeados do servidor. Chamado imediato só quando o
+sintoma atinge quem usa ou quando a causa iminente está nomeada e
+bem definida; detalhe interno sem sintoma vai para painel e
+registro de investigação, sem chamado por cada variação interna.
+Falha escondida por repetição automática conta como causa a
+investigar no sinal interno, mesmo com a tela ainda respondendo.

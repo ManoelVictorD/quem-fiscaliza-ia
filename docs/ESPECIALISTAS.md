@@ -126,3 +126,17 @@ do detector endurecido antes do push, sem tema faltante.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `2582928278a4` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## A200 aplicada ao mapa de fiscalização em 31/12/2026
+
+HEAD base 095811ad4a32c579a699b57ef9a0db1f3efac0bc, lido do remoto antes da edição. O ponto sensível aqui é o tenant: ele separa empresas e não pode virar oráculo de existência.
+
+| Disciplina | Veredito | Prova neste SaaS |
+| --- | --- | --- |
+| ESP-08 | N/A | Sem aplicativo desktop; interface web e servidor Node, buscados Electron e Tauri sem resultado. |
+| ESP-09 | N/A | Sem aparelho ou firmware; nenhum canal de dispositivo no código. |
+| ESP-10 | PASSA | /api/saude e o mapa carregando são o sintoma; trilha por tenant e limite de requisições são a causa interna em docs/SLO.md. |
+| ESP-11 | PASSA | Matriz WSTG-IDNT-04 executável: tenant válido com token errado, inexistente, malformado, reservado e sem token recebem código e corpo idênticos. |
+| ESP-12 | PASSA | Padrão JavaScript versionado em docs/CODIFICACAO-SEGURA.md com lint próprio reprovando violação. |
+| ESP-13 | PASSA | Empresa controladora e operação operadora só sob instrução, em docs/INSTRUCOES-CONTROLADOR.md, LGPD artigo 39. |
+| ESP-14 | PASSA | MC/DC de mapaFiscalizacao: setor confirmado e cenário decidem a autoridade exibida, pares em tests/a200-especialistas.test.js. |

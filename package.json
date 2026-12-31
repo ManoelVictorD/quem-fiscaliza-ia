@@ -10,8 +10,8 @@
   "scripts": {
     "design-lint": "node scripts/design-lint.mjs",
     "start": "node src/server.mjs",
-    "test": "node --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js",
-    "test:coverage": "node --experimental-test-coverage --test-coverage-lines=93 --test-coverage-branches=81 --test-coverage-functions=94 --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js",
+    "test": "node --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js tests/a200-especialistas.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-lines=93 --test-coverage-branches=81 --test-coverage-functions=94 --test tests/fiscalizacao.test.js tests/servidor.test.js tests/rede-inventario.test.js tests/regressao-cls-fonte-vazia.test.js tests/a200-especialistas.test.js",
     "lint": "node scripts/lint.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation-check.mjs",
