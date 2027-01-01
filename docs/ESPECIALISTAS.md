@@ -140,3 +140,29 @@ HEAD base 095811ad4a32c579a699b57ef9a0db1f3efac0bc, lido do remoto antes da edi�
 | ESP-12 | PASSA | Padrão JavaScript versionado em docs/CODIFICACAO-SEGURA.md com lint próprio reprovando violação. |
 | ESP-13 | PASSA | Empresa controladora e operação operadora só sob instrução, em docs/INSTRUCOES-CONTROLADOR.md, LGPD artigo 39. |
 | ESP-14 | PASSA | MC/DC de mapaFiscalizacao: setor confirmado e cenário decidem a autoridade exibida, pares em tests/a200-especialistas.test.js. |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+ESP-15, N/A por superfície inexistente: a busca por img, picture, fundo raster e criação dinâmica de imagem só encontrou captura de vitrine no README e ícones; o mapa em si é desenho da interface, sem imagem de conteúdo para srcset.
+
+ESP-16, PASSA conferida: página única com título descritivo do mapa do fiscalizador provável por setor; cenário, obrigações, tarefas e trilha são painéis da mesma vista, sem troca de página que peça título novo e sem dado de empresa no título.
+
+ESP-17, PASSA aplicada: a promessa vazia do service worker virou justificativa escrita no lugar, cache opcional sem esconder o mapa, e o check-links declara o arquivo ilegível pulado.
+
+ESP-18, PASSA aplicada: .env.example novo documenta FISCALIZA_API_TOKEN como segredo obrigatório da API, PORT com padrão 4173, CHROMIUM_EXECUTABLE e CI; o .gitignore, que só tinha .env, passou a cobrir variantes mantendo o exemplo versionável.
+
+ESP-19, PASSA conferida no conteúdo: dependency review restrita a pull request, severidade high reprovando e SHA completo da action, sem afrouxar nada.
+
+ESP-20, PASSA aplicada: o SLO agora diz quando chamar uma pessoa neste produto, fiscalizador errado com conserto possível e decisão em risco juntos; tramitação aguardando revisão fica em registro.
+
+ESP-21, N/A nomeado com prova: apesar do nome, não há modelo aqui, o cartão de modelo declara regra determinística auditável em src/lib/fiscalizacao.js e nenhum dado sai para serviço de IA; sem treino nem inferência, não existe esquema a validar.

@@ -25,3 +25,14 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Neste mapa de fiscalização, chamado humano exige urgência, alavanca
+e prejuízo aparente ao mesmo tempo: o mapa deixa de desenhar ou passa
+a apontar fiscalizador errado para um setor, há conserto executável
+na hora (corrigir a regra determinística, restaurar a semente de
+tramitação ou tirar a API do ar) e quem decide pode agir errado com
+base no que viu. Tramitação nova aguardando revisão, tarefa vencida
+na trilha e erro de console sem sintoma ficam em registro e painel,
+com revisão programada, sem interromper ninguém.

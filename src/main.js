@@ -279,7 +279,7 @@ function iniciar() {
     registrar("exportação.json", "prova exportada");
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("public/sw.js").catch(() => {});
+    navigator.serviceWorker.register("public/sw.js").catch(() => { /* Registro offline opcional: o mapa segue sem cache. */ });
   }
 }
 
